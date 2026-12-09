@@ -29,6 +29,21 @@ python3 -m http.server 8080   # then open http://localhost:8080/
 
 Format with `npx prettier@3 --write index.html css/style.css`.
 
+## Deployment
+
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) uploads `index.html`, `css/` and `img/`
+with rsync over SSH on every push to `main` (or manually via "Run workflow"). Without the secrets it
+skips the upload with a warning.
+
+| Secret               | Content                                                                        |
+| -------------------- | ------------------------------------------------------------------------------ |
+| `DEPLOY_HOST`        | Web server host name                                                           |
+| `DEPLOY_USER`        | SSH user                                                                       |
+| `DEPLOY_SSH_KEY`     | Private SSH key of a key pair used only for this deployment                    |
+| `DEPLOY_KNOWN_HOSTS` | Host key line(s), e.g. from `ssh-keyscan -p <port> <host>`                     |
+| `DEPLOY_PATH`        | Folder served as `/mycards`; rsync deletes files there that aren't in the site |
+| `DEPLOY_PORT`        | Optional SSH port, default 22                                                  |
+
 ## License
 
 GNU General Public License v3 or later (`GPL-3.0-or-later`) – see [LICENSE](LICENSE).
