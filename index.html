@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0F766E" />
+    <title>MyCards – Loyalty cards on your phone, offline and private</title>
+    <meta
+      name="description"
+      content="MyCards is a free, open-source Android app for loyalty cards. Scan a card's barcode once, then show it at the checkout in seconds. No account, no ads, your cards stay on your phone."
+    />
+    <link rel="canonical" href="https://apps.orisian.de/mycards/" />
+    <link rel="icon" type="image/svg+xml" href="img/logo.svg" />
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MyCards – Loyalty Cards" />
+    <meta
+      property="og:description"
+      content="Your loyalty cards on your phone: scan once, show fast. Offline and private."
+    />
+    <meta property="og:url" content="https://apps.orisian.de/mycards/" />
+    <meta property="og:image" content="https://apps.orisian.de/mycards/img/og-image.png" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="hero">
+      <div class="container hero-inner">
+        <img
+          class="hero-logo"
+          src="img/logo.svg"
+          width="160"
+          height="160"
+          alt="MyCards logo: two loyalty cards, the front one with a barcode"
+        />
+        <div class="hero-text">
+          <h1>MyCards</h1>
+          <p class="tagline">Your loyalty cards on your phone: scan once, show fast. Offline and private.</p>
+          <p class="lead">
+            Scan a card's barcode once, then show it at the checkout in seconds. No account and no server of our own:
+            all cards stay on your phone.
+          </p>
+          <p class="status"><span class="badge">Coming soon to Google Play</span></p>
+          <p class="actions">
+            <a class="button button-primary" href="https://github.com/mdelta/mycards">View on GitHub</a>
+            <a class="button button-secondary" href="https://mdelta.github.io/mycards/manual">User manual</a>
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="section" aria-labelledby="features-title">
+        <div class="container">
+          <h2 id="features-title">Features</h2>
+          <div class="grid">
+            <article class="feature">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg>
+              <h3>Fast at the checkout</h3>
+              <ul>
+                <li>Tap a card to show its barcode large, at full screen brightness</li>
+                <li>Swipe left and right to move between cards</li>
+                <li>Favorites stay at the top; sort your cards by drag and drop</li>
+                <li>Quick Settings tile that shows the cards you choose, also from the lock screen</li>
+              </ul>
+            </article>
+            <article class="feature">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M12.5 8v8M15 8v8M17 8v8" />
+              </svg>
+              <h3>Add cards easily</h3>
+              <ul>
+                <li>Scan the barcode with Google's code scanner. MyCards needs no camera permission</li>
+                <li>Or type the number and pick the barcode type</li>
+                <li>
+                  QR Code, Data Matrix, Aztec, PDF417, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar
+                  and ITF
+                </li>
+              </ul>
+            </article>
+            <article class="feature">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12V4h8l10 10-8 8z" />
+                <circle cx="7.5" cy="8.5" r="1.5" />
+              </svg>
+              <h3>Keep them organized</h3>
+              <ul>
+                <li>Tags, colors and icons</li>
+                <li>Notes, balance, valid-from and expiry dates</li>
+                <li>Photos of the front and back</li>
+                <li>Website links and a shop search in your map app</li>
+              </ul>
+            </article>
+            <article class="feature">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3" />
+              </svg>
+              <h3>Backup</h3>
+              <ul>
+                <li>Export all cards to a file, optionally protected with a password (AES-256)</li>
+                <li>Import them again on the same or a new phone</li>
+                <li>Import Catima exports, or export cards in Catima format</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" aria-labelledby="privacy-title">
+        <div class="container two-col">
+          <div>
+            <h2 id="privacy-title">Your cards stay yours</h2>
+            <ul class="checklist">
+              <li>No account, no ads, no server of our own. Your cards are stored on your phone.</li>
+              <li>Crash reports and usage data are off unless you turn them on. They never contain your cards.</li>
+              <li>No camera, location or photo library permission needed.</li>
+            </ul>
+            <p><a href="https://mdelta.github.io/mycards/privacy">Read the privacy policy</a></p>
+          </div>
+          <div>
+            <h2>Free and open source</h2>
+            <p>
+              MyCards is free software under the
+              <a href="https://github.com/mdelta/mycards/blob/main/LICENSE">GNU General Public License v3</a>. The
+              source code, the architecture documents and every decision behind the app are public on GitHub.
+            </p>
+            <p>
+              Found a bug or have an idea?
+              <a href="https://github.com/mdelta/mycards/issues">Open an issue on GitHub</a>. Please report security
+              problems privately, as described in the
+              <a href="https://github.com/mdelta/mycards/security/policy">security policy</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="requirements-title">
+        <div class="container">
+          <h2 id="requirements-title">Requirements</h2>
+          <p>Android 14 or newer. Scanning needs Google Play services.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <nav aria-label="Links">
+          <ul class="footer-links">
+            <li><a href="https://github.com/mdelta/mycards">GitHub</a></li>
+            <li><a href="https://github.com/mdelta/mycards/issues">GitHub issues</a></li>
+            <li><a href="https://mdelta.github.io/mycards/privacy">Privacy policy</a></li>
+            <li><a href="https://mdelta.github.io/mycards/manual">User manual</a></li>
+            <li><a href="https://github.com/mdelta/mycards/security/policy">Security</a></li>
+            <li><a href="https://legal.orisian.de">Imprint</a></li>
+          </ul>
+        </nav>
+        <p class="footer-note">This website uses no cookies and no tracking, and loads nothing from other servers.</p>
+      </div>
+    </footer>
+  </body>
+</html>
