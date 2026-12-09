@@ -32,8 +32,8 @@ Format with `npx prettier@3 --write index.html css/style.css`.
 ## Deployment
 
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) uploads `index.html`, `css/` and `img/`
-with rsync over SSH on every push to `main` (or manually via "Run workflow"). Without the secrets it
-skips the upload with a warning.
+with rsync over SSH on every push to `main` (or manually via "Run workflow"). Without any of the secrets
+it skips the upload with a warning; with only some of them it fails.
 
 | Secret               | Content                                                                        |
 | -------------------- | ------------------------------------------------------------------------------ |
