@@ -32,17 +32,17 @@ Format with `npx prettier@3 --write index.html css/style.css`.
 ## Deployment
 
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) uploads `index.html`, `css/` and `img/`
-with rsync over SSH on every push to `main` (or manually via "Run workflow"). Without any of the secrets
-it skips the upload with a warning; with only some of them it fails.
+with lftp over FTPS (FTP with explicit TLS) on every push to `main` (or manually via "Run workflow").
+Unencrypted FTP is refused, and the server's TLS certificate must be valid. Without any of the
+secrets it skips the upload with a warning; with only some of them it fails.
 
-| Secret               | Content                                                                        |
-| -------------------- | ------------------------------------------------------------------------------ |
-| `DEPLOY_HOST`        | Web server host name                                                           |
-| `DEPLOY_USER`        | SSH user                                                                       |
-| `DEPLOY_SSH_KEY`     | Private SSH key of a key pair used only for this deployment                    |
-| `DEPLOY_KNOWN_HOSTS` | Host key line(s), e.g. from `ssh-keyscan -p <port> <host>`                     |
-| `DEPLOY_PATH`        | Folder served as `/mycards`; rsync deletes files there that aren't in the site |
-| `DEPLOY_PORT`        | Optional SSH port, default 22                                                  |
+| Secret            | Content                                                                       |
+| ----------------- | ----------------------------------------------------------------------------- |
+| `DEPLOY_HOST`     | FTP server host name (must match the TLS certificate)                         |
+| `DEPLOY_USER`     | FTP user, ideally one limited to the site folder                              |
+| `DEPLOY_PASSWORD` | Password of the FTP user                                                      |
+| `DEPLOY_PATH`     | Folder served as `/mycards`; lftp deletes files there that aren't in the site |
+| `DEPLOY_PORT`     | Optional FTP port, default 21                                                 |
 
 ## License
 
