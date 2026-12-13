@@ -80,4 +80,5 @@ jobs:
             echo "::error::Login failed or the FTP server refuses TLS for data connections (PROT P): $reply"
             exit 1
           fi
-          lftp -c "$connect; mirror --reverse --delete --no-perms --verbose _site/ \"${DEPLOY_PATH%/}/\""
+          # --transfer-all: FTP timestamps can be too coarse to detect same-size edits.
+          lftp -c "$connect; mirror --reverse --delete --no-perms --transfer-all --verbose _site/ \"${DEPLOY_PATH%/}/\""
