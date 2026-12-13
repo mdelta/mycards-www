@@ -1,0 +1,84 @@
+# Deploys the static site to the web server (https://apps.orisian.de/mycards) with lftp over FTPS
+# (explicit TLS). Secrets: DEPLOY_HOST, DEPLOY_USER, DEPLOY_PASSWORD, DEPLOY_PATH (dedicated folder
+# for the site; files not in the site are deleted there) and optionally DEPLOY_PORT (default 21).
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://apps.orisian.de/mycards/
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+      DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || '21' }}
+    steps:
+      - name: Check secrets
+        id: secrets
+        env:
+          HAS_PASSWORD: ${{ secrets.DEPLOY_PASSWORD != '' }}
+        run: |
+          missing=""
+          [ -n "$DEPLOY_HOST" ] || missing="$missing DEPLOY_HOST"
+          [ -n "$DEPLOY_USER" ] || missing="$missing DEPLOY_USER"
+          [ -n "$DEPLOY_PATH" ] || missing="$missing DEPLOY_PATH"
+          [ "$HAS_PASSWORD" = "true" ] || missing="$missing DEPLOY_PASSWORD"
+          if [ "$missing" = " DEPLOY_HOST DEPLOY_USER DEPLOY_PATH DEPLOY_PASSWORD" ]; then
+            echo "::warning::Deploy secrets are not set; skipping the deployment."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          elif [ -n "$missing" ]; then
+            echo "::error::Missing deploy secrets:$missing"
+            exit 1
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v7
+        if: steps.secrets.outputs.ready == 'true'
+
+      - name: Collect site files
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          mkdir _site
+          cp -r index.html css img _site/
+
+      - name: Install lftp
+        if: steps.secrets.outputs.ready == 'true'
+        run: sudo apt-get update -q && sudo apt-get install -y -q lftp
+
+      - name: Upload with lftp (FTPS)
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          LFTP_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+        run: |
+          connect="
+            set cmd:fail-exit yes
+            set ftp:ssl-force yes
+            set ftp:ssl-protect-data yes
+            set ssl:verify-certificate yes
+            set net:max-retries 2
+            set net:timeout 30
+            open --env-password -u \"$DEPLOY_USER\" -p \"$DEPLOY_PORT\" \"$DEPLOY_HOST\"
+          "
+          # lftp silently falls back to plaintext data connections if the server refuses PROT P.
+          reply=$(lftp -c "$connect; quote PROT P" 2>&1) || true
+          if ! grep -q '^200' <<< "$reply"; then
+            echo "::error::Login failed or the FTP server refuses TLS for data connections (PROT P): $reply"
+            exit 1
+          fi
+          # --transfer-all: FTP timestamps can be too coarse to detect same-size edits.
+          lftp -c "$connect; mirror --reverse --delete --no-perms --transfer-all --verbose _site/ \"${DEPLOY_PATH%/}/\""
