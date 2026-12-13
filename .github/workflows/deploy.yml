@@ -65,7 +65,7 @@ jobs:
         env:
           LFTP_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
         run: |
-          lftp -c "
+          connect="
             set cmd:fail-exit yes
             set ftp:ssl-force yes
             set ftp:ssl-protect-data yes
@@ -73,5 +73,11 @@ jobs:
             set net:max-retries 2
             set net:timeout 30
             open --env-password -u \"$DEPLOY_USER\" -p \"$DEPLOY_PORT\" \"$DEPLOY_HOST\"
-            mirror --reverse --delete --no-perms --verbose _site/ \"${DEPLOY_PATH%/}/\"
           "
+          # lftp silently falls back to plaintext data connections if the server refuses PROT P.
+          reply=$(lftp -c "$connect; quote PROT P" 2>&1) || true
+          if ! grep -q '^200' <<< "$reply"; then
+            echo "::error::Login failed or the FTP server refuses TLS for data connections (PROT P): $reply"
+            exit 1
+          fi
+          lftp -c "$connect; mirror --reverse --delete --no-perms --verbose _site/ \"${DEPLOY_PATH%/}/\""
